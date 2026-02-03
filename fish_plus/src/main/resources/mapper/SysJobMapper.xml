@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shang.fish_plus.mapper.SysJobMapper">
+    <select id="selectJobPage" resultType="com.shang.fish_plus.entity.SysJob">
+        SELECT a.*, b.app_name AS groupName
+        FROM sys_job a
+        LEFT JOIN sys_job_group b ON a.job_group = b.id
+        WHERE a.is_deleted = '0'
+        AND (b.is_deleted = '0' OR b.is_deleted IS NULL)
+        <if test="jobDesc != null and jobDesc != ''">
+            AND a.job_desc LIKE CONCAT('%', #{jobDesc}, '%')
+        </if>
+        <if test="jobGroup != null and jobGroup != ''">
+            AND a.job_group = #{jobGroup}
+        </if>
+        ORDER BY a.create_date DESC
+    </select>
+</mapper>
